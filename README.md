@@ -1,138 +1,289 @@
-# S.O Barbershop & Tattoo — Website Barbershop & Tattoo Studio + Sistem Booking Online
+# 💈 O'Barber Studio — Website Barbershop & Online Booking
 
-Website elegan bertema **Obsidian & Liquid Chrome** berbasis **PHP Native**, **MySQL (PDO)**, **Bootstrap 5**, dan **JavaScript** untuk layanan **Barbershop & Tattoo Studio**, lengkap dengan sistem reservasi anti double-booking, pembayaran manual (Tunai, Transfer Bank, QRIS + unggah bukti), dashboard pelanggan, dan dashboard admin.
+Website O'Barber Studio merupakan platform digital untuk bisnis barbershop yang menyediakan informasi layanan, profil barber, galeri, serta sistem pemesanan jadwal potong rambut secara online.
 
----
+Website ini dilengkapi dengan sistem autentikasi pengguna, dashboard pelanggan, dashboard administrator, manajemen jadwal barber, dan sistem pembayaran untuk mempermudah proses reservasi dan pengelolaan operasional barbershop.
 
-## Fitur Utama
+## ✨ Fitur Utama
 
-### Halaman Publik
-- **Beranda (`index.php`)**: Hero section, dual-craft showcase (Barbershop & Tattoo), informasi studio, layanan unggulan, tim Barber & Tattoo Artist, dan testimoni pelanggan.
-- **Tentang Kami (`about.php`)**: Profil studio, filosofi & sejarah, visi, serta standar sterilitas.
-- **Layanan (`services.php`)**: Daftar layanan Barbershop & Tattoo lengkap dengan filter kategori, deskripsi, harga, dan durasi.
-- **Barber & Artist (`barbers.php`)**: Profil Barber & Tattoo Artist, keahlian, pengalaman, dan jadwal kerja mingguan.
-- **Galeri (`gallery.php`)**: Filter foto suasana studio, hasil haircut, dan karya tattoo.
-- **Kontak (`contact.php`)**: Alamat, WhatsApp, Instagram, jam operasional, dan Google Maps.
+### 1. Halaman Website
+- **Beranda:** Menampilkan informasi utama, layanan unggulan, barber, dan testimoni.
+- **Tentang Kami:** Informasi profil, sejarah, visi, dan misi barbershop.
+- **Layanan:** Menampilkan daftar layanan, deskripsi, harga, dan durasi.
+- **Barber:** Menampilkan profil, keahlian, dan jadwal barber.
+- **Galeri:** Menampilkan foto tempat dan hasil potongan rambut.
+- **Kontak:** Menampilkan alamat, WhatsApp, Instagram, jam operasional, dan Google Maps.
 
-### Sistem Akun & Keamanan
-- Registrasi Pelanggan (`auth/register.php`) dan **Lupa Password** (`auth/forgot_password.php`).
-- Login multi-role (`auth/login.php`) untuk **Super Admin**, **Admin**, dan **Pelanggan**.
-- Password dienkripsi dengan `password_hash()` dan diverifikasi dengan `password_verify()`.
-- Proteksi CSRF token di semua form mutasi data, PDO prepared statements, validasi upload gambar (`finfo` + `getimagesize`), serta pemisahan hak akses role (`customer` vs `admin` vs `super_admin`).
+### 2. Sistem Akun Pengguna
 
-### Sistem Booking & Pembayaran
-- Pelanggan memilih **Layanan → Barber / Tattoo Artist → Tanggal → Jam Tersedia (real-time via AJAX)** → **Metode Pembayaran**.
-- Mencegah bentrok jadwal/double booking menggunakan **database transaction + `SELECT ... FOR UPDATE`**.
-- Booking baru berstatus **Menunggu** dan dapat dibatalkan sebelum waktu jadwal (slot otomatis tersedia kembali).
-- Mendukung 3 metode pembayaran: **Tunai**, **Transfer Bank**, dan **QRIS** (gambar QRIS studio + unggah bukti pembayaran).
+**Pelanggan:**
+- Registrasi akun.
+- Login dan logout.
+- Mengelola profil.
+- Melakukan booking.
+- Memilih layanan dan barber.
+- Memilih tanggal serta jam tersedia.
+- Melihat status booking.
+- Melihat riwayat pemesanan.
+- Melakukan pembatalan booking sebelum jadwal.
+- Mengunggah bukti pembayaran.
 
-### Dashboard Admin 2 Role (`admin/`)
-- **Super Admin**: Akses penuh ke seluruh modul — Dashboard, Data Booking (Terima/Tolak/Selesai/Batalkan), Data Pelanggan, Barber & Artist, Jadwal Tim, Layanan & Harga, Galeri Foto, Verifikasi Pembayaran, Laporan Transaksi (CSV/Cetak), Kelola Akun Admin (`admin/admins.php`), dan Pengaturan Website (`admin/settings.php`).
-- **Admin**: Akses terbatas khusus operasional — hanya dapat **mengubah harga**, **menambah/mengubah layanan** (`admin/services.php`), **membatalkan booking** (`admin/bookings.php`), dan **menambahkan foto di galeri** (`admin/gallery.php`).
+**Administrator:**
+- Login ke dashboard admin.
+- Mengelola data pelanggan.
+- Mengelola data barber.
+- Mengelola layanan dan harga.
+- Mengatur jadwal barber.
+- Mengelola pemesanan.
+- Mengonfirmasi atau menolak booking.
+- Memverifikasi pembayaran.
+- Melihat laporan transaksi.
 
----
+### 3. Sistem Booking Online
 
-## Persyaratan Sistem
-- **XAMPP untuk Windows** (dengan **PHP 8.0+** dan **MySQL / MariaDB**).
-- Browser modern (Chrome, Edge, Firefox, atau browser Android/iOS).
+Sistem booking memungkinkan pelanggan melakukan reservasi secara online melalui beberapa tahapan:
 
----
+1. Pelanggan melakukan login.
+2. Memilih layanan yang diinginkan.
+3. Memilih barber.
+4. Memilih tanggal dan jam yang tersedia.
+5. Memilih metode pembayaran.
+6. Mengirim permintaan booking.
+7. Admin memeriksa dan mengonfirmasi pemesanan.
+8. Pelanggan dapat melihat status booking melalui dashboard.
 
-## Cara Instalasi & Menjalankan di XAMPP (Windows)
+Sistem juga dilengkapi dengan pengecekan ketersediaan jadwal untuk mencegah pemesanan pada slot barber yang bertabrakan.
 
-1. **Letakkan Folder Project**
-   Pastikan folder project berada di dalam direktori `htdocs` XAMPP, misalnya:
-   ```
-   C:\xampp\htdocs\web_o.barbershop\
-   ```
+### 4. Sistem Pembayaran
 
-2. **Jalankan Apache & MySQL**
-   - Buka **XAMPP Control Panel**.
-   - Klik **Start** pada **Apache** dan **MySQL**.
+Website menyediakan beberapa metode pembayaran:
 
-3. **Import Database (`barbershop_db`)**
-   - Buka browser dan kunjungi `http://localhost/phpmyadmin`.
-   - Klik tab **Import** (atau buat database baru bernama `barbershop_db` terlebih dahulu lalu pilih database tersebut).
-   - Klik **Choose File** dan pilih file:
-     ```
-     C:\xampp\htdocs\web_o.barbershop\database\database.sql
-     ```
-   - Klik **Import / Go** di bagian bawah halaman.
+- Pembayaran tunai di tempat.
+- Transfer bank.
+- QRIS.
 
-4. **Konfigurasi Database Lokal (Jika Diperlukan)**
-   Pengaturan default XAMPP sudah disiapkan:
-   - Host: `localhost`
-   - Database: `barbershop_db`
-   - User: `root`
-   - Password: *(kosong)*
+Untuk pembayaran online, pelanggan dapat mengunggah bukti pembayaran yang kemudian diperiksa dan diverifikasi oleh administrator.
 
-   Jika konfigurasi MySQL berbeda, buat file `config/database.local.php` (file ini tidak akan ikut Git) dan isi:
-   ```php
-   <?php
-   return [
-       'host' => 'localhost',
-       'name' => 'barbershop_db',
-       'user' => 'root',
-       'pass' => '',
-   ];
-   ```
+Status pembayaran meliputi:
+- Belum Dibayar.
+- Menunggu Verifikasi.
+- Lunas.
+- Ditolak.
+- Dikembalikan.
 
-5. **Jalankan Website**
-   Buka browser dan akses:
-   ```
-   http://localhost/web_o.barbershop/
-   ```
+Pembayaran transfer dan QRIS menggunakan mekanisme verifikasi manual oleh admin, bukan pemrosesan otomatis melalui payment gateway.
 
-## Konfigurasi Database Hosting
+### 5. Dashboard Administrator
 
-1. Buat database MySQL dan user database melalui panel hosting, lalu berikan user tersebut akses ke database.
-2. Import `database/database.sql` ke database hosting.
-3. Di server, buat `config/database.local.php` dengan kredensial dari panel hosting:
-   ```php
-   <?php
-   return [
-       'host' => 'localhost', // Gunakan alamat database dari panel hosting jika berbeda.
-       'name' => 'NAMA_DATABASE_HOSTING',
-       'user' => 'USER_DATABASE_HOSTING',
-       'pass' => 'PASSWORD_DATABASE_HOSTING',
-   ];
-   ```
-4. Pastikan `config/database.local.php` berada di server dan tidak dimasukkan ke repository. Jika hosting menyediakan environment variables, `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASS`, dan `DB_CHARSET` juga dapat digunakan; nilainya akan diprioritaskan daripada file lokal.
+Dashboard administrator digunakan untuk mengelola seluruh aktivitas website.
 
----
+Fitur dashboard:
+- Statistik pelanggan dan booking.
+- Data booking terbaru.
+- Manajemen pelanggan.
+- Manajemen barber.
+- Manajemen jadwal.
+- Manajemen layanan dan harga.
+- Verifikasi pembayaran.
+- Laporan transaksi.
+- Pengaturan informasi website.
+- Pengelolaan galeri dan testimoni.
 
-## Akun Bawaan (Seed Data)
+## 🛠️ Teknologi yang Digunakan
 
-Setelah meng-import `database/database.sql`, Anda dapat langsung mencoba login dengan akun berikut:
+| Teknologi | Kegunaan |
+|---|---|
+| PHP Native | Backend website |
+| MySQL | Database |
+| HTML5 | Struktur halaman |
+| CSS3 | Styling website |
+| JavaScript | Interaksi website |
+| Bootstrap 5 | Framework CSS responsif |
+| Bootstrap Icons | Ikon antarmuka |
+| PDO | Koneksi dan pengelolaan database |
+| XAMPP | Server lokal |
 
-| Role | Email | Password |
-| :--- | :--- | :--- |
-| **Super Admin** | `superadmin@sobarber.id` | `superadmin123` |
-| **Admin** | `admin@sobarber.id` | `admin123` |
-| **Pelanggan** | `budi@example.com` | `pelanggan123` |
-
-> **Saran Keamanan:** Segera ubah password akun bawaan setelah login pertama kali.
-
----
-
-## Struktur Folder
+## 📂 Struktur Folder
 
 ```text
 web_o.barbershop/
-├── admin/                  # Halaman dashboard & CRUD admin
+│
+├── admin/
+│   ├── index.php
+│   ├── bookings.php
+│   ├── barbers.php
+│   ├── customers.php
+│   ├── payments.php
+│   ├── reports.php
+│   ├── schedules.php
+│   ├── services.php
+│   └── settings.php
+│
 ├── assets/
-│   ├── css/                # Stylesheet kustom (style.css)
-│   ├── images/             # Foto studio, barber, haircut, QRIS & folder uploads/
-│   └── js/                 # Script frontend (main.js)
-├── auth/                   # Login, register, logout
-├── config/                 # Koneksi PDO, helper aplikasi, booking engine, upload
-├── database/               # File database.sql siap import
-├── includes/               # Komponen reusable (header, navbar, footer, sidebar)
-├── user/                   # Dashboard pelanggan, booking, pembayaran, profil
-├── index.php               # Halaman Beranda
-├── about.php               # Halaman Tentang Kami
-├── services.php            # Halaman Layanan
-├── barbers.php             # Halaman Barber
-├── gallery.php             # Halaman Galeri
-└── contact.php             # Halaman Kontak
+│   ├── css/
+│   ├── js/
+│   └── images/
+│       └── uploads/
+│
+├── auth/
+│   ├── login.php
+│   ├── register.php
+│   └── logout.php
+│
+├── config/
+│   ├── app.php
+│   ├── database.php
+│   ├── booking_helper.php
+│   └── upload.php
+│
+├── database/
+│   └── database.sql
+│
+├── includes/
+│   ├── header.php
+│   ├── navbar.php
+│   ├── footer.php
+│   ├── sidebar_admin.php
+│   └── sidebar_user.php
+│
+├── user/
+│   ├── dashboard.php
+│   ├── booking.php
+│   ├── bookings.php
+│   ├── payment.php
+│   ├── profile.php
+│   └── ajax_slots.php
+│
+├── index.php
+├── about.php
+├── services.php
+├── barbers.php
+├── gallery.php
+├── contact.php
+└── README.md
 ```
+
+## ⚙️ Persyaratan Sistem
+
+Sebelum menjalankan website, pastikan perangkat sudah memiliki:
+
+- Windows.
+- XAMPP.
+- PHP versi 8.0 atau lebih baru.
+- MySQL atau MariaDB.
+- Browser modern seperti Google Chrome atau Microsoft Edge.
+- Code Editor seperti Visual Studio Code.
+
+## 🚀 Cara Instalasi
+
+### 1. Persiapkan Project
+
+Salin atau ekstrak folder project ke dalam direktori:
+
+```text
+C:\xampp\htdocs\
+```
+
+### 2. Jalankan XAMPP
+
+Buka XAMPP Control Panel, kemudian aktifkan:
+
+- Apache
+- MySQL
+
+### 3. Buat Database
+
+1. Buka browser.
+2. Akses `http://localhost/phpmyadmin`.
+3. Buat database bernama `barbershop_db`.
+4. Pilih database tersebut.
+5. Klik menu Import.
+6. Pilih file `database/database.sql`.
+7. Klik Import atau Go.
+
+### 4. Konfigurasi Database
+
+Buka file:
+
+```text
+config/database.php
+```
+
+Sesuaikan konfigurasi database jika diperlukan.
+
+Konfigurasi default XAMPP:
+
+```php
+Host     : localhost
+Database : barbershop_db
+Username : root
+Password : 
+```
+
+### 5. Jalankan Website
+
+Buka browser dan akses:
+
+```text
+http://localhost/web_o.barbershop/
+```
+
+Website siap dijalankan melalui server lokal.
+
+## 🔐 Akun Login Demo
+
+Gunakan akun berikut untuk mencoba website setelah database berhasil diimpor.
+
+| Role | Email | Password |
+|---|---|---|
+| Admin | admin@obarber.id | admin123 |
+| Pelanggan | budi@example.com | pelanggan123 |
+
+**Catatan:** Akun tersebut merupakan akun demo. Ganti password bawaan sebelum website digunakan secara publik.
+
+## 🔒 Keamanan Website
+
+Beberapa mekanisme keamanan yang diterapkan:
+
+- Password menggunakan `password_hash()`.
+- Verifikasi password menggunakan `password_verify()`.
+- Database menggunakan PDO prepared statements.
+- Validasi hak akses berdasarkan role.
+- Proteksi CSRF token.
+- Validasi file upload.
+- Pengelolaan session pengguna.
+- Pencegahan bentrok jadwal booking menggunakan transaksi database.
+
+## 📱 Responsivitas
+
+Website dirancang menggunakan pendekatan responsive design agar dapat digunakan melalui berbagai perangkat:
+
+- Smartphone Android.
+- iPhone.
+- Tablet.
+- Laptop.
+- Desktop.
+
+Tampilan dibuat dengan konsep premium modern menggunakan kombinasi warna hitam, charcoal, dan aksen gold.
+
+## 🎯 Tujuan Pengembangan
+
+Website O'Barber Studio dikembangkan untuk:
+
+1. Mempermudah pelanggan melakukan reservasi secara online.
+2. Mempermudah pengelolaan jadwal barber.
+3. Mempermudah administrator mengelola pemesanan.
+4. Menyediakan informasi layanan dan harga secara digital.
+5. Membantu proses administrasi dan pencatatan transaksi barbershop.
+
+## 👨‍💻 Developer
+
+**Developed by: Ahmad Fadhil Anwar**
+
+Project: Website Barbershop & Online Booking System
+
+Technology: PHP Native, MySQL, Bootstrap 5, JavaScript
+
+---
+
+© 2026 O'Barber Studio. All Rights Reserved.
