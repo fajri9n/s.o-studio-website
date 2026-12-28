@@ -59,18 +59,45 @@ Website elegan bertema **Obsidian & Liquid Chrome** berbasis **PHP Native**, **M
      ```
    - Klik **Import / Go** di bagian bawah halaman.
 
-4. **Periksa Konfigurasi Database (Jika Diperlukan)**
-   Buka file `config/database.php`. Pengaturan default XAMPP sudah disiapkan:
+4. **Konfigurasi Database Lokal (Jika Diperlukan)**
+   Pengaturan default XAMPP sudah disiapkan:
    - Host: `localhost`
    - Database: `barbershop_db`
    - User: `root`
    - Password: *(kosong)*
+
+   Jika konfigurasi MySQL berbeda, buat file `config/database.local.php` (file ini tidak akan ikut Git) dan isi:
+   ```php
+   <?php
+   return [
+       'host' => 'localhost',
+       'name' => 'barbershop_db',
+       'user' => 'root',
+       'pass' => '',
+   ];
+   ```
 
 5. **Jalankan Website**
    Buka browser dan akses:
    ```
    http://localhost/web_o.barbershop/
    ```
+
+## Konfigurasi Database Hosting
+
+1. Buat database MySQL dan user database melalui panel hosting, lalu berikan user tersebut akses ke database.
+2. Import `database/database.sql` ke database hosting.
+3. Di server, buat `config/database.local.php` dengan kredensial dari panel hosting:
+   ```php
+   <?php
+   return [
+       'host' => 'localhost', // Gunakan alamat database dari panel hosting jika berbeda.
+       'name' => 'NAMA_DATABASE_HOSTING',
+       'user' => 'USER_DATABASE_HOSTING',
+       'pass' => 'PASSWORD_DATABASE_HOSTING',
+   ];
+   ```
+4. Pastikan `config/database.local.php` berada di server dan tidak dimasukkan ke repository. Jika hosting menyediakan environment variables, `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASS`, dan `DB_CHARSET` juga dapat digunakan; nilainya akan diprioritaskan daripada file lokal.
 
 ---
 
