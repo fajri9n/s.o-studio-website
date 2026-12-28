@@ -11,6 +11,7 @@ $address      = setting('address', 'Jl. Kemang Raya No. 88, Jakarta Selatan');
 $whatsapp     = setting('whatsapp', '6281234567890');
 $waDigits     = preg_replace('/[^0-9]/', '', $whatsapp);
 $instagram    = setting('instagram', '@s.o.barbertattoo');
+$tiktok       = setting('tiktok', '@s.o.barbertattoo');
 $email        = setting('email', 'concierge@sobarbertattoo.id');
 $openingHours = setting('opening_hours', 'Senin - Minggu: 10.00 - 22.00 WIB');
 $mapsUrl      = setting('maps_embed_url', 'https://www.google.com/maps?q=Kemang+Raya+Jakarta+Selatan&output=embed');
@@ -60,6 +61,17 @@ require_once __DIR__ . '/includes/navbar.php';
                   </a>
                 </div>
               </div>
+              <?php if ($tiktok !== ''): ?>
+              <div class="d-flex gap-3">
+                <span class="ob-service-icon flex-shrink-0"><i class="bi bi-tiktok"></i></span>
+                <div>
+                  <div class="small text-muted">TikTok</div>
+                  <a href="https://www.tiktok.com/@<?= e(ltrim($tiktok, '@')) ?>" target="_blank" rel="noopener" class="fw-semibold text-white">
+                    <?= e($tiktok) ?>
+                  </a>
+                </div>
+              </div>
+              <?php endif; ?>
               <div class="d-flex gap-3">
                 <span class="ob-service-icon flex-shrink-0"><i class="bi bi-clock"></i></span>
                 <div>

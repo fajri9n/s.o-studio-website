@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../config/app.php';
 require_once __DIR__ . '/../config/upload.php';
-requireSuperAdmin();
+requireAdmin();
 
 $pdo = getDB();
 
@@ -21,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $keys = [
             'shop_name', 'shop_slogan', 'shop_short_desc',
             'about_profile', 'about_history', 'about_vision', 'about_mission',
-            'address', 'whatsapp', 'instagram', 'email', 'opening_hours', 'maps_embed_url'
+            'address', 'whatsapp', 'instagram', 'tiktok', 'email', 'opening_hours', 'maps_embed_url'
         ];
         foreach ($keys as $k) {
             upsertSetting($pdo, $k, trim((string) ($_POST[$k] ?? '')));
@@ -169,6 +169,10 @@ require_once __DIR__ . '/../includes/admin_layout_top.php';
         <div class="col-md-4">
           <label class="form-label small fw-semibold">Instagram</label>
           <input type="text" name="instagram" class="form-control" value="<?= e(setting('instagram')) ?>">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label small fw-semibold">TikTok</label>
+          <input type="text" name="tiktok" class="form-control" value="<?= e(setting('tiktok')) ?>" placeholder="@username">
         </div>
         <div class="col-md-4">
           <label class="form-label small fw-semibold">Email</label>

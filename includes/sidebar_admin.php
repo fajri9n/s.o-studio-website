@@ -24,8 +24,10 @@ if ($isSuper) {
     $adminMenu = [
         ['file' => 'index.php',     'icon' => 'bi-speedometer2',           'label' => 'Dashboard'],
         ['file' => 'bookings.php',  'icon' => 'bi-calendar-x',             'label' => 'Batalkan Booking'],
+        ['file' => 'barbers.php',   'icon' => 'bi-person-badge',           'label' => 'Barber & Artist'],
         ['file' => 'services.php',  'icon' => 'bi-scissors',               'label' => 'Layanan & Harga'],
         ['file' => 'gallery.php',   'icon' => 'bi-images',                 'label' => 'Galeri Foto'],
+        ['file' => 'settings.php',  'icon' => 'bi-gear',                   'label' => 'Pengaturan Website'],
     ];
 }
 ?>

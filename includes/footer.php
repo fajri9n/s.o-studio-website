@@ -6,6 +6,7 @@ $shopSlogan   = setting('shop_slogan', 'Precision Cuts. Eternal Ink.');
 $address      = setting('address', 'Jl. Kemang Raya No. 88, Jakarta Selatan');
 $whatsapp     = setting('whatsapp', '6281234567890');
 $instagram    = setting('instagram', '@s.o.barbertattoo');
+$tiktok       = setting('tiktok', '@s.o.barbertattoo');
 $openingHours = setting('opening_hours', 'Senin - Minggu: 10.00 - 22.00 WIB');
 $showMobileCta = $showMobileCta ?? false;
 ?>
@@ -30,6 +31,11 @@ $showMobileCta = $showMobileCta ?? false;
           <a href="https://instagram.com/<?= e(ltrim($instagram, '@')) ?>" target="_blank" rel="noopener" class="btn btn-sm btn-outline-gold">
             <i class="bi bi-instagram me-1"></i> <?= e($instagram) ?>
           </a>
+          <?php if ($tiktok !== ''): ?>
+          <a href="https://www.tiktok.com/@<?= e(ltrim($tiktok, '@')) ?>" target="_blank" rel="noopener" class="btn btn-sm btn-outline-gold">
+            <i class="bi bi-tiktok me-1"></i> <?= e($tiktok) ?>
+          </a>
+          <?php endif; ?>
         </div>
       </div>
 

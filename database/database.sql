@@ -252,6 +252,7 @@ INSERT INTO `settings` (`setting_key`, `setting_value`) VALUES
 ('address', 'Jl. Kemang Raya No. 88, Bangka, Mampang Prapatan, Jakarta Selatan 12730'),
 ('whatsapp', '6281234567890'),
 ('instagram', '@s.o.barbertattoo'),
+('tiktok', '@s.o.barbertattoo'),
 ('email', 'concierge@sobarbertattoo.id'),
 ('opening_hours', 'Senin - Minggu: 10.00 - 22.00 WIB'),
 ('maps_embed_url', 'https://www.google.com/maps?q=Kemang+Raya+Jakarta+Selatan&output=embed'),
