@@ -50,7 +50,7 @@ require_once __DIR__ . '/includes/navbar.php';
 <section class="ob-section">
   <div class="container">
     <!-- Filter Kategori -->
-    <div class="d-flex flex-wrap gap-2 mb-4">
+    <div class="so-filter-bar mb-4">
       <a href="<?= e(baseUrl('services.php')) ?>" class="btn btn-sm <?= $selectedCat === '' ? 'btn-gold' : 'btn-outline-gold' ?> rounded-pill px-3">
         Semua Layanan
       </a>

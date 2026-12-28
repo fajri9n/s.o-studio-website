@@ -103,12 +103,11 @@ require_once __DIR__ . '/includes/navbar.php';
       </div>
 
       <div class="col-lg-7">
-        <div class="ob-card overflow-hidden h-100" style="min-height: 380px;">
+        <div class="ob-card overflow-hidden h-100 so-map-card">
           <iframe
             src="<?= e($mapsUrl) ?>"
             width="100%"
             height="100%"
-            style="border:0; min-height: 380px;"
             allowfullscreen=""
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"

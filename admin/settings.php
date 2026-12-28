@@ -98,7 +98,7 @@ $adminPageTitle = 'Pengaturan Website';
 require_once __DIR__ . '/../includes/admin_layout_top.php';
 ?>
 
-<ul class="nav nav-pills mb-4 gap-2">
+<ul class="nav nav-pills so-filter-bar mb-4">
   <li class="nav-item">
     <a class="nav-link <?= $activeTab === 'general' ? 'active bg-dark text-warning' : 'bg-white text-dark border' ?>" href="<?= e(baseUrl('admin/settings.php?tab=general')) ?>">
       Profil &amp; Kontak

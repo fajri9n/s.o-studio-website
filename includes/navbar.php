@@ -7,8 +7,8 @@ $shopName = setting('shop_name', 'S.O Barbershop & Tattoo');
 $flash = getFlash();
 ?>
 <nav class="navbar navbar-expand-lg navbar-dark ob-navbar sticky-top">
-  <div class="container">
-    <a class="ob-brand" href="<?= e(baseUrl('index.php')) ?>">
+  <div class="container flex-nowrap">
+    <a class="ob-brand me-2" href="<?= e(baseUrl('index.php')) ?>">
       <img src="<?= e(baseUrl('assets/images/logo-so.jpg')) ?>" alt="Logo <?= e($shopName) ?>" class="so-logo-mark">
       <span class="so-brand-meta">
         <span class="so-brand-title">S.O STUDIO</span>
@@ -16,9 +16,15 @@ $flash = getFlash();
       </span>
     </a>
 
-    <div class="d-flex align-items-center gap-2 d-lg-none">
-      <a href="<?= e(baseUrl('user/booking.php')) ?>" class="btn btn-gold btn-sm px-3">Booking</a>
-      <button class="navbar-toggler border-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMainNav" aria-controls="mobileMainNav" aria-label="Menu Navigasi">
+    <div class="d-flex align-items-center gap-2 d-lg-none flex-shrink-0 ms-auto">
+      <?php if ($user): ?>
+        <?php $dashLink = isAdminRole($user['role'] ?? '') ? 'admin/index.php' : 'user/dashboard.php'; ?>
+        <a href="<?= e(baseUrl($dashLink)) ?>" class="btn btn-outline-gold btn-sm px-2" aria-label="Akun">
+          <i class="bi bi-person-circle"></i>
+        </a>
+      <?php endif; ?>
+      <a href="<?= e(baseUrl('user/booking.php')) ?>" class="btn btn-gold btn-sm px-2 px-sm-3">Booking</a>
+      <button class="navbar-toggler border-0 p-1" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMainNav" aria-controls="mobileMainNav" aria-label="Menu Navigasi">
         <span class="navbar-toggler-icon"></span>
       </button>
     </div>
@@ -51,10 +57,10 @@ $flash = getFlash();
 </nav>
 
 <!-- Offcanvas Mobile Navigation -->
-<div class="offcanvas offcanvas-end text-bg-dark" tabindex="-1" id="mobileMainNav" aria-labelledby="mobileMainNavLabel" style="background-color: #090a0d !important; border-left: 1px solid rgba(255,255,255,0.12);">
+<div class="offcanvas offcanvas-end text-bg-dark" tabindex="-1" id="mobileMainNav" aria-labelledby="mobileMainNavLabel" style="background-color: #090a0d !important; border-left: 1px solid rgba(255,255,255,0.12); max-width: 85vw;">
   <div class="offcanvas-header border-bottom border-secondary border-opacity-25">
     <div class="d-flex align-items-center gap-2" id="mobileMainNavLabel">
-      <img src="<?= e(baseUrl('assets/images/logo-so.jpg')) ?>" alt="Logo <?= e($shopName) ?>" style="height: 36px; mix-blend-mode: lighten;">
+      <img src="<?= e(baseUrl('assets/images/logo-so.jpg')) ?>" alt="Logo <?= e($shopName) ?>" style="height: 34px; mix-blend-mode: lighten;">
       <span class="offcanvas-title font-display text-white fw-bold"><?= e($shopName) ?></span>
     </div>
     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Tutup"></button>
@@ -73,8 +79,11 @@ $flash = getFlash();
       <a href="<?= e(baseUrl('user/booking.php')) ?>" class="btn btn-gold"><i class="bi bi-calendar-check me-1"></i> Booking Sekarang</a>
       <?php if ($user): ?>
         <?php $dashLink = isAdminRole($user['role'] ?? '') ? 'admin/index.php' : 'user/dashboard.php'; ?>
-        <a href="<?= e(baseUrl($dashLink)) ?>" class="btn btn-outline-gold"><i class="bi bi-speedometer2 me-1"></i> Dashboard (<?= e($user['name']) ?>)</a>
-        <a href="<?= e(baseUrl('auth/logout.php')) ?>" class="btn btn-outline-light btn-sm">Logout</a>
+        <a href="<?= e(baseUrl($dashLink)) ?>" class="btn btn-outline-gold"><i class="bi bi-speedometer2 me-1"></i> Dashboard (<?= e(explode(' ', $user['name'])[0]) ?>)</a>
+        <?php if (!isAdminRole($user['role'] ?? '')): ?>
+          <a href="<?= e(baseUrl('user/testimonials.php')) ?>" class="btn btn-outline-light btn-sm"><i class="bi bi-star me-1"></i> Tulis Testimoni</a>
+        <?php endif; ?>
+        <a href="<?= e(baseUrl('auth/logout.php')) ?>" class="btn btn-outline-danger btn-sm">Logout</a>
       <?php else: ?>
         <a href="<?= e(baseUrl('auth/login.php')) ?>" class="btn btn-outline-gold">Login</a>
         <a href="<?= e(baseUrl('auth/register.php')) ?>" class="btn btn-outline-light">Daftar Pelanggan</a>

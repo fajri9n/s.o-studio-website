@@ -58,7 +58,7 @@ require_once __DIR__ . '/../includes/navbar.php';
       </div>
 
       <div class="col-lg-9">
-        <div class="ob-card p-4 p-md-5">
+        <div class="ob-card p-3 p-sm-4 p-md-5">
           <div class="mb-4">
             <span class="ob-section-label">Reservasi Online</span>
             <h1 class="h3 fw-bold mb-1">Buat Booking Baru</h1>
@@ -99,8 +99,8 @@ require_once __DIR__ . '/../includes/navbar.php';
                 <div class="row g-3">
                   <?php foreach ($barbers as $b): ?>
                     <?php $photo = $b['photo'] ?: 'assets/images/barber-1.jpg'; ?>
-                    <div class="<?= count($barbers) === 1 ? 'col-12 col-md-7' : 'col-md-4' ?>">
-                      <label class="ob-card p-3 d-flex align-items-center gap-3 h-100 cursor-pointer barber-choice" style="cursor:pointer;">
+                    <div class="<?= count($barbers) === 1 ? 'col-12 col-md-7' : 'col-12 col-md-6 col-xl-4' ?>">
+                      <label class="ob-card p-3 d-flex align-items-center gap-3 h-100 w-100 cursor-pointer barber-choice" style="cursor:pointer;">
                         <input
                           type="radio"
                           name="barber_id"
@@ -109,9 +109,9 @@ require_once __DIR__ . '/../includes/navbar.php';
                           <?= ($selectedBarberId === (int) $b['id'] || count($barbers) === 1) ? 'checked' : '' ?>
                           required>
                         <img src="<?= e(baseUrl($photo)) ?>" alt="<?= e($b['name']) ?>" class="rounded-circle object-fit-cover flex-shrink-0" width="52" height="52">
-                        <div class="min-w-0">
+                        <div class="min-w-0 flex-grow-1">
                           <div class="fw-bold small text-truncate"><?= e($b['name']) ?></div>
-                          <div class="text-muted <?= count($barbers) === 1 ? '' : 'text-truncate' ?>" style="font-size: 0.78rem;"><?= e($b['specialty']) ?></div>
+                          <div class="text-muted text-truncate" style="font-size: 0.78rem;"><?= e($b['specialty']) ?></div>
                         </div>
                       </label>
                     </div>

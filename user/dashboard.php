@@ -127,7 +127,7 @@ require_once __DIR__ . '/../includes/navbar.php';
         <?php endif; ?>
 
         <!-- Riwayat Terbaru -->
-        <div class="ob-card p-4">
+        <div class="ob-card p-3 p-sm-4">
           <div class="d-flex justify-content-between align-items-center mb-3">
             <h2 class="h5 fw-bold mb-0">Booking Terbaru</h2>
             <a href="<?= e(baseUrl('user/bookings.php')) ?>" class="small fw-semibold so-accent-gold">Lihat Semua &rarr;</a>

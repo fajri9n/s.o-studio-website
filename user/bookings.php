@@ -87,10 +87,10 @@ require_once __DIR__ . '/../includes/navbar.php';
           </a>
         </div>
 
-        <div class="d-flex flex-wrap gap-2 mb-4">
-          <a href="<?= e(baseUrl('user/bookings.php')) ?>" class="btn btn-sm <?= $filterStatus === '' ? 'btn-charcoal' : 'btn-outline-secondary' ?> rounded-pill px-3">Semua</a>
+        <div class="so-filter-bar mb-4">
+          <a href="<?= e(baseUrl('user/bookings.php')) ?>" class="btn btn-sm <?= $filterStatus === '' ? 'btn-gold' : 'btn-outline-gold' ?> rounded-pill px-3">Semua</a>
           <?php foreach ($allowedStatuses as $st): ?>
-            <a href="<?= e(baseUrl('user/bookings.php?status=' . urlencode($st))) ?>" class="btn btn-sm <?= $filterStatus === $st ? 'btn-charcoal' : 'btn-outline-secondary' ?> rounded-pill px-3">
+            <a href="<?= e(baseUrl('user/bookings.php?status=' . urlencode($st))) ?>" class="btn btn-sm <?= $filterStatus === $st ? 'btn-gold' : 'btn-outline-gold' ?> rounded-pill px-3">
               <?= e($st) ?>
             </a>
           <?php endforeach; ?>
@@ -112,7 +112,7 @@ require_once __DIR__ . '/../includes/navbar.php';
                     && !in_array($b['status'], ['Dibatalkan', 'Ditolak'], true)
                     && in_array($b['payment_status'] ?? 'Belum Dibayar', ['Belum Dibayar', 'Ditolak', 'Menunggu Verifikasi'], true);
               ?>
-              <div class="ob-card p-4">
+              <div class="ob-card p-3 p-sm-4">
                 <div class="d-flex flex-column flex-md-row justify-content-between gap-3">
                   <div>
                     <div class="d-flex flex-wrap align-items-center gap-2 mb-2">

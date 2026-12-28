@@ -42,7 +42,7 @@ require_once __DIR__ . '/includes/navbar.php';
 
 <section class="ob-section">
   <div class="container">
-    <div class="d-flex flex-wrap gap-2 mb-4">
+    <div class="so-filter-bar mb-4">
       <a href="<?= e(baseUrl('gallery.php')) ?>" class="btn btn-sm <?= $filter === '' ? 'btn-gold' : 'btn-outline-gold' ?> rounded-pill px-3">Semua</a>
       <a href="<?= e(baseUrl('gallery.php?kategori=tempat')) ?>" class="btn btn-sm <?= $filter === 'tempat' ? 'btn-gold' : 'btn-outline-gold' ?> rounded-pill px-3">Suasana Studio</a>
       <a href="<?= e(baseUrl('gallery.php?kategori=haircut')) ?>" class="btn btn-sm <?= $filter === 'haircut' ? 'btn-gold' : 'btn-outline-gold' ?> rounded-pill px-3">Hasil Haircut</a>
@@ -52,16 +52,26 @@ require_once __DIR__ . '/includes/navbar.php';
     <?php if (empty($items)): ?>
       <div class="ob-card p-5 text-center text-muted">Belum ada dokumentasi pada kategori ini.</div>
     <?php else: ?>
-      <div class="row g-4">
+      <div class="row g-3 g-md-4">
         <?php foreach ($items as $item): ?>
-          <div class="col-md-6 col-lg-4 reveal-up">
+          <?php $catLabel = galleryCategoryLabel((string) $item['category']); ?>
+          <div class="col-sm-6 col-lg-4 reveal-up">
             <div class="ob-card ob-card-hover h-100">
-              <div class="overflow-hidden">
+              <div class="overflow-hidden so-gallery-trigger"
+                   role="button"
+                   tabindex="0"
+                   data-bs-toggle="modal"
+                   data-bs-target="#galleryLightboxModal"
+                   data-img="<?= e(baseUrl($item['image_path'])) ?>"
+                   data-title="<?= e($item['title']) ?>"
+                   data-cat="<?= e($catLabel) ?>"
+                   data-desc="<?= e($item['description'] ?? '') ?>">
                 <img src="<?= e(baseUrl($item['image_path'])) ?>" alt="<?= e($item['title']) ?>" class="ob-gallery-img">
+                <span class="so-gallery-zoom-hint"><i class="bi bi-arrows-fullscreen"></i></span>
               </div>
               <div class="p-3 p-md-4">
                 <span class="badge rounded-pill text-bg-light border font-tech mb-2">
-                  <?= e(galleryCategoryLabel((string) $item['category'])) ?>
+                  <?= e($catLabel) ?>
                 </span>
                 <h2 class="h5 fw-bold mb-1"><?= e($item['title']) ?></h2>
                 <?php if (!empty($item['description'])): ?>
@@ -75,5 +85,45 @@ require_once __DIR__ . '/includes/navbar.php';
     <?php endif; ?>
   </div>
 </section>
+
+<!-- Lightbox Modal Galeri -->
+<div class="modal fade" id="galleryLightboxModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content overflow-hidden">
+      <div class="modal-header">
+        <div>
+          <span class="badge rounded-pill text-bg-light border font-tech mb-1" id="lightboxCat"></span>
+          <h5 class="modal-title font-display fw-bold fs-4 mb-0" id="lightboxTitle"></h5>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+      </div>
+      <div class="modal-body p-0 bg-black text-center">
+        <img id="lightboxImg" src="#" alt="" class="img-fluid w-100" style="max-height: 70vh; object-fit: contain;">
+      </div>
+      <div class="modal-footer justify-content-between">
+        <p class="small text-muted mb-0" id="lightboxDesc"></p>
+        <a href="<?= e(baseUrl('user/booking.php')) ?>" class="btn btn-gold btn-sm flex-shrink-0">
+          <i class="bi bi-calendar-check me-1"></i> Booking Sekarang
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const modal = document.getElementById('galleryLightboxModal');
+  if (!modal) return;
+  modal.addEventListener('show.bs.modal', function (event) {
+    const trigger = event.relatedTarget;
+    if (!trigger) return;
+    document.getElementById('lightboxImg').src = trigger.getAttribute('data-img') || '';
+    document.getElementById('lightboxImg').alt = trigger.getAttribute('data-title') || '';
+    document.getElementById('lightboxTitle').textContent = trigger.getAttribute('data-title') || '';
+    document.getElementById('lightboxCat').textContent = trigger.getAttribute('data-cat') || '';
+    document.getElementById('lightboxDesc').textContent = trigger.getAttribute('data-desc') || '';
+  });
+});
+</script>
 
 <?php require_once __DIR__ . '/includes/footer.php'; ?>

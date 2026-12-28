@@ -105,7 +105,7 @@ require_once __DIR__ . '/../includes/navbar.php';
       <div class="col-lg-9">
         <div class="row g-4">
           <div class="col-lg-7">
-            <div class="ob-card p-4 p-md-5">
+            <div class="ob-card p-3 p-sm-4 p-md-5">
               <span class="ob-section-label">Ulasan Pelanggan</span>
               <h1 class="h3 fw-bold mb-1">Bagikan Pengalaman Anda</h1>
               <p class="text-muted small mb-4">Ceritakan kesan Anda setelah potong rambut, grooming, atau sesi tattoo di <?= e(setting('shop_name', 'S.O Barbershop & Tattoo')) ?>.</p>

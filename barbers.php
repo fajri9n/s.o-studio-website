@@ -41,7 +41,7 @@ require_once __DIR__ . '/includes/navbar.php';
           <div class="ob-card overflow-hidden">
             <div class="row g-0">
               <div class="col-md-5">
-                <img src="<?= e(baseUrl($photo)) ?>" alt="<?= e($barber['name']) ?>" class="ob-barber-img h-100" style="min-height: 320px;">
+                <img src="<?= e(baseUrl($photo)) ?>" alt="<?= e($barber['name']) ?>" class="ob-barber-img h-100 so-single-barber-img">
               </div>
               <div class="col-md-7">
                 <div class="p-4 p-lg-5 d-flex flex-column h-100">
